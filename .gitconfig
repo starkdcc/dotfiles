@@ -1,0 +1,43 @@
+[user]
+    name = starkdcc
+    # email = set-locally-per-repo
+
+[core]
+    editor = code --wait
+    autocrlf = input
+    excludesfile = ~/.gitignore_global
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = true
+
+[fetch]
+    prune = true
+
+[push]
+    default = simple
+    autoSetupRemote = true
+
+[color]
+    ui = auto
+
+[alias]
+    lg = log --oneline --graph --decorate --all -30
+    last = log -1 HEAD --stat
+    undo = reset HEAD~1 --mixed
+    nuke = !git fetch origin && git reset --hard origin/HEAD
+    wip = commit -am "wip"
+    unwip = reset HEAD~1
+    prune-gone = !git branch -vv | grep ': gone]' | awk '{print $1}' | xargs -r git branch -D
+    amend = commit --amend --no-edit
+    save = stash push -m
+    pop = stash pop
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+
+[rerere]
+    enabled = true
